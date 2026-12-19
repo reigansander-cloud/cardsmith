@@ -205,6 +205,8 @@ test('changes from others and hand edits in the Sheet arrive by polling, without
   sheet.log.push({ seq: ++sheet.seq, entity: 'CardEntry', id: 'b', op: 'delete' });
   await c.run(3000);
   await assert.rejects(api.entities.CardEntry.get('b'));
+  const gone = events.find((e) => e.type === 'delete' && e.id === 'b');
+  assert.equal(gone?.data.folder_id, 'f1', 'a delete notice says which folder it was in, so folder views can drop it');
 });
 
 test('deleting something never sent sends nothing; deleting saved things removes them', async () => {

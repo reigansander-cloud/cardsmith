@@ -17,6 +17,6 @@ export const base44 = createSheetCompat({
 if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', () => { base44.flush(); });
   window.addEventListener('beforeunload', (e) => {
-    if (base44.pendingCount() > 0) { base44.flush(); e.preventDefault(); e.returnValue = ''; }
+    if (base44.unsavedCount() > 0) { base44.flush(); e.preventDefault(); e.returnValue = ''; }
   });
 }

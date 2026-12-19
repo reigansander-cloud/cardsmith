@@ -169,6 +169,19 @@ export function useLiveEntries(folderId) {
   const selectEntry = useCallback((entry) => setSelectedId(entry.id), []);
   const deselect = useCallback(() => setSelectedId(null), []);
 
+  // Updates from others are held back while an entry is open (below). When it
+  // closes, catch it up with whatever arrived meanwhile.
+  const prevSelectedRef = useRef(null);
+  useEffect(() => {
+    const closed = prevSelectedRef.current;
+    prevSelectedRef.current = selectedId;
+    if (!closed || closed === selectedId || pendingRef.current[closed]) return;
+    base44.entities.CardEntry.get(closed).then((fresh) => {
+      if (pendingRef.current[closed] || selectedIdRef.current === closed) return;
+      setEntries((prev) => prev.map((e) => (e.id === closed ? { ...e, ...fresh } : e)));
+    }).catch(() => {});
+  }, [selectedId]);
+
   useEffect(() => {
     const unsub = base44.entities.CardEntry.subscribe((event) => {
       const d = event.data;

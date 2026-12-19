@@ -212,7 +212,7 @@ export function createSheetCompat(opts = {}) {
     const before = t.get(id);
     if (!data) {
       if (p.created) return;
-      if (before) { t.delete(id); if (!silent) emit(entity, 'delete', id, { id }); }
+      if (before) { t.delete(id); if (!silent) emit(entity, 'delete', id, before); }
       return;
     }
     const next = p.patch ? { ...data, ...p.patch, id } : { ...data, id };
@@ -424,8 +424,9 @@ export function createSheetCompat(opts = {}) {
   function deleteNow(entity, id) {
     id = String(id);
     const t = table(entity);
+    const before = t.get(id);
     const had = t.delete(id);
-    if (had) emit(entity, 'delete', id, { id });
+    if (had) emit(entity, 'delete', id, before);
     enqueue({ op: 'delete', entity, id });
     return { success: true, deleted: had ? 1 : 0 };
   }
@@ -578,6 +579,8 @@ export function createSheetCompat(opts = {}) {
     // Sends anything waiting right away (e.g. before closing the page).
     flush: () => flush(),
     pendingCount: () => queue.length + inFlight.length,
+    // Unsaved content, leaving out the short-lived "who is editing" markers.
+    unsavedCount: () => [...inFlight, ...queue].filter((o) => o.entity !== 'EditLock').length,
     stop: () => { stopped = true; },
   };
 
