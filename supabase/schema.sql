@@ -649,10 +649,17 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- Keep-alive: the "Keep Supabase awake" GitHub workflow calls this every few
--- days so the free project isn't paused for inactivity. It reads nothing.
+-- Keep-alive: the "Keep Supabase awake" GitHub workflow calls this several
+-- times a day so the free project isn't paused for inactivity. Supabase only
+-- counts real database use ("a few user requests to the database each day"),
+-- and a `select 1` every 3 days was not enough (paused 2026-11-25), so this
+-- reads one row of the real table. It returns only 1, never any data.
 -- ---------------------------------------------------------------------------
 create or replace function public.keepalive() returns integer
-language sql stable as $$ select 1 $$;
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  perform 1 from public.records limit 1;
+  return 1;
+end $$;
 revoke execute on function public.keepalive() from public;
 grant execute on function public.keepalive() to anon, authenticated;

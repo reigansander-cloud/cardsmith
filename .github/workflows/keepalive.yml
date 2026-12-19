@@ -1,12 +1,15 @@
-# Free Supabase projects pause after about a week with no activity.
-# This pings the database every 3 days so CardSmith never goes to sleep.
+# Free Supabase projects pause after a week without "sufficient" database
+# activity. Supabase's docs ask for a few requests each day; a ping every 3
+# days was not enough (the project was paused on 2026-11-25). So this pings
+# four times a day; GitHub sometimes delays or drops scheduled runs, and the
+# spare runs cover for that.
 # (GitHub turns scheduled jobs off in a repo with no commits for 60 days;
 # if that happens, Actions -> Keep Supabase awake -> "Enable workflow".)
 name: Keep Supabase awake
 
 on:
   schedule:
-    - cron: '17 9 */3 * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 jobs:
