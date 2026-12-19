@@ -1,134 +1,53 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { LogIn, Mail, Lock, Loader2 } from "lucide-react";
+import { UserRound, Loader2, Plus } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
-import GoogleIcon from "@/components/GoogleIcon";
-import { GOOGLE_LOGIN } from "@/config";
 import { appUrl } from '@/lib/appUrl';
 import { safeReturnTo } from '@/lib/authReturnTo';
 
+// No passwords: pick your name once and this browser remembers it.
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [people, setPeople] = useState(null);
+  const [name, setName] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [busy, setBusy] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
-    try {
-      await base44.auth.loginViaEmailPassword(email, password);
-      window.location.href = appUrl(safeReturnTo());
-    } catch (err) {
-      setError(err.message || "Invalid email or password");
-    } finally {
-      setLoading(false);
-    }
+  useEffect(() => {
+    base44.auth.people().then(setPeople).catch((e) => setError(e.message || "Couldn't load the names."));
+  }, []);
+
+  const done = () => { window.location.href = appUrl(safeReturnTo()); };
+
+  const pick = async (id) => {
+    setBusy(true);
+    try { await base44.auth.chooseMe(id); done(); } catch (e) { setError(e.message); setBusy(false); }
   };
 
-  const handleGoogle = () => {
-    base44.auth.loginWithProvider("google", safeReturnTo());
+  const add = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    try { await base44.auth.addMe(name); done(); } catch (err) { setError(err.message); setBusy(false); }
   };
 
   return (
-    <AuthLayout
-      icon={LogIn}
-      title="Welcome back"
-      subtitle="Log in to your account"
-      footer={
-        <>
-          Don't have an account?{" "}
-          <Link to="/register" className="text-primary font-medium hover:underline">
-            Create one
-          </Link>
-          <p className="mt-3 text-xs text-muted-foreground">
-            Coming from the old CardSmith site? Create an account with the same email you used there, and everything you had will be waiting.
-          </p>
-        </>
-      }
-    >
-      {GOOGLE_LOGIN && (
-        <>
-      <Button
-        variant="outline"
-        className="w-full h-12 text-sm font-medium mb-6"
-        onClick={handleGoogle}
-      >
-        <GoogleIcon className="w-5 h-5 mr-2" />
-        Continue with Google
-      </Button>
-
-      <div className="relative mb-6">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-border" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-card px-3 text-muted-foreground">or</span>
-        </div>
-      </div>
-        </>
-      )}
-
-      {error && (
-        <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
-          {error}
+    <AuthLayout icon={UserRound} title="Who's working?" subtitle="Pick your name. This browser will remember it.">
+      {error && <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">{error}</div>}
+      {!people ? (
+        <div className="flex justify-center py-6"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
+      ) : (
+        <div className="grid gap-2 mb-6">
+          {people.map((p) => (
+            <Button key={p.id} variant="outline" className="h-12 justify-start text-base" disabled={busy} onClick={() => pick(p.id)}>
+              <UserRound className="w-4 h-4 mr-3 text-muted-foreground" /> {p.full_name}
+            </Button>
+          ))}
         </div>
       )}
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <div className="relative">
-            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
-            <Input
-              id="email"
-              type="email"
-              autoComplete="email"
-              autoFocus
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="pl-10 h-12"
-              required
-            />
-          </div>
-        </div>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="password">Password</Label>
-            <Link to="/forgot-password" className="text-xs text-primary hover:underline">
-              Forgot password?
-            </Link>
-          </div>
-          <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
-            <Input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="pl-10 h-12"
-              required
-            />
-          </div>
-        </div>
-        <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
-          {loading ? (
-            <>
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Logging in...
-            </>
-          ) : (
-            "Log in"
-          )}
-        </Button>
+      <form onSubmit={add} className="flex gap-2">
+        <Input placeholder="Someone new? Type a name" value={name} onChange={(e) => setName(e.target.value)} className="h-12" />
+        <Button type="submit" className="h-12" disabled={busy || !name.trim()}><Plus className="w-4 h-4 mr-1" /> Add</Button>
       </form>
     </AuthLayout>
   );

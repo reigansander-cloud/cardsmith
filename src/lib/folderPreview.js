@@ -26,9 +26,9 @@ const FONTS = {
 
 // The 3 fixed type symbols available on Income entries.
 export const INCOME_SYMBOLS = [
-  'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/d691541a0f_a8ee39bd4_scissors.png',
-  'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/2d9976c138_1273fa2ca_paper.png',
-  'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/00f05be2d4_22405d936_rock.png',
+  '/cardsmith/app-assets/d691541a0f_a8ee39bd4_scissors.png',
+  '/cardsmith/app-assets/2d9976c138_1273fa2ca_paper.png',
+  '/cardsmith/app-assets/00f05be2d4_22405d936_rock.png',
 ];
 
 // Legacy supertype names → template type (for entries created before supertypes

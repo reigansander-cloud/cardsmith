@@ -5,21 +5,21 @@
 
 const imageCache = new Map();
 
-export const COG_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/e15bebfa25_1e94b3193_cog.png';
-export const PAW_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/740f47d844_48d2ad525_flat-paw-print.png';
-export const FEATHER_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/c5a8fa7102_0c353004d_feather.png';
-export const FISHBONE_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/cb968be8f6_d57b79227_fishbone.png';
-export const CREDITS_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/6951112fe6_991bb0389_credits-currency.png';
-export const TRAP_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/d5efd0363e_b1df03e39_wolf-trap.png';
-export const POINTS_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/1bdf935498_bc1e1c231_desert-skull.png';
-export const ANTLER_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/d197fbde0a_83fb3aa53_ChatGPTImageJul25202612_05_19PM.png';
-export const FANGS_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/c832b18e13_d5a62eec6_fangs.png';
-export const HEART_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/db00af004f_6a4186aed_mineral-heart.png';
+export const COG_URL = '/cardsmith/app-assets/e15bebfa25_1e94b3193_cog.png';
+export const PAW_URL = '/cardsmith/app-assets/740f47d844_48d2ad525_flat-paw-print.png';
+export const FEATHER_URL = '/cardsmith/app-assets/c5a8fa7102_0c353004d_feather.png';
+export const FISHBONE_URL = '/cardsmith/app-assets/cb968be8f6_d57b79227_fishbone.png';
+export const CREDITS_URL = '/cardsmith/app-assets/6951112fe6_991bb0389_credits-currency.png';
+export const TRAP_URL = '/cardsmith/app-assets/d5efd0363e_b1df03e39_wolf-trap.png';
+export const POINTS_URL = '/cardsmith/app-assets/1bdf935498_bc1e1c231_desert-skull.png';
+export const ANTLER_URL = '/cardsmith/app-assets/d197fbde0a_83fb3aa53_ChatGPTImageJul25202612_05_19PM.png';
+export const FANGS_URL = '/cardsmith/app-assets/c832b18e13_d5a62eec6_fangs.png';
+export const HEART_URL = '/cardsmith/app-assets/db00af004f_6a4186aed_mineral-heart.png';
 
 export const SUIT_URLS = {
   mask: PAW_URL,
-  feather: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/bee0b69322_8c7699d11_feather.png',
-  fishbone: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/3c2f78ed88_690719038_fishbone.png',
+  feather: '/cardsmith/app-assets/bee0b69322_8c7699d11_feather.png',
+  fishbone: '/cardsmith/app-assets/3c2f78ed88_690719038_fishbone.png',
 };
 
 export const SUIT_COLORS = {

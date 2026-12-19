@@ -5,17 +5,17 @@ import { Shapes } from 'lucide-react';
 import DicePipDialog from './DicePipDialog';
 
 const ICONS = [
-  { name: 'Bleeding Eye', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/20c7064bbc_0ab04b331_bleeding-eye.png' },
-  { name: 'Dice', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/f9d24c3e58_ea2683ee8_perspective-dice-six-faces-three.png' },
-  { name: 'Throne', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/ea2eb884d5_6fa45cef7_stone-throne1.png' },
-  { name: 'Scales', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/e2d4c9f352_160ec7491_scales.png' },
-  { name: 'Direction', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/41e885df14_88e2c1004_direction-signs1.png' },
-  { name: 'Chalice', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/da3d632228_e1d4c9981_pouring-chalice.png' },
-  { name: 'Ace', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/42a1a5af50_67cbc5708_ace.png' },
-  { name: 'Arrow Dunk', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/b3e9d54f28_573d12d06_arrow-dunk.png', small: true },
-  { name: 'Cycle', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/e4de782998_d25bac5c5_cycle.png', small: true },
-  { name: 'Stone Throne', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/81d40b0c0f_237790979_stone-throne1.png', small: true },
-  { name: 'Upgrade', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/0457c5047b_c5f4b3634_upgrade.png', small: true },
+  { name: 'Bleeding Eye', url: '/cardsmith/app-assets/20c7064bbc_0ab04b331_bleeding-eye.png' },
+  { name: 'Dice', url: '/cardsmith/app-assets/f9d24c3e58_ea2683ee8_perspective-dice-six-faces-three.png' },
+  { name: 'Throne', url: '/cardsmith/app-assets/ea2eb884d5_6fa45cef7_stone-throne1.png' },
+  { name: 'Scales', url: '/cardsmith/app-assets/e2d4c9f352_160ec7491_scales.png' },
+  { name: 'Direction', url: '/cardsmith/app-assets/41e885df14_88e2c1004_direction-signs1.png' },
+  { name: 'Chalice', url: '/cardsmith/app-assets/da3d632228_e1d4c9981_pouring-chalice.png' },
+  { name: 'Ace', url: '/cardsmith/app-assets/42a1a5af50_67cbc5708_ace.png' },
+  { name: 'Arrow Dunk', url: '/cardsmith/app-assets/b3e9d54f28_573d12d06_arrow-dunk.png', small: true },
+  { name: 'Cycle', url: '/cardsmith/app-assets/e4de782998_d25bac5c5_cycle.png', small: true },
+  { name: 'Stone Throne', url: '/cardsmith/app-assets/81d40b0c0f_237790979_stone-throne1.png', small: true },
+  { name: 'Upgrade', url: '/cardsmith/app-assets/0457c5047b_c5f4b3634_upgrade.png', small: true },
 ];
 
 const genId = () => `el_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;

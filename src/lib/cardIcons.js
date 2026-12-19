@@ -3,47 +3,47 @@ export const CARD_ICONS = [
   {
     key: 'candle',
     label: 'Candle',
-    url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/e723cacf98_0bcfae148_candle-light.svg'
+    url: '/cardsmith/app-assets/e723cacf98_0bcfae148_candle-light.svg'
   },
   {
     key: 'shield',
     label: 'Shield',
-    url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/78bf8b9f3b_269950ad0_crenulated-shield.svg'
+    url: '/cardsmith/app-assets/78bf8b9f3b_269950ad0_crenulated-shield.svg'
   },
   {
     key: 'apple',
     label: 'Apple',
-    url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/33f5d040e9_e1683eac2_shiny-apple.svg'
+    url: '/cardsmith/app-assets/33f5d040e9_e1683eac2_shiny-apple.svg'
   },
   {
     key: 'bread',
     label: 'Bread',
-    url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/b6a5c8a03c_dec18e3a9_sliced-bread.svg'
+    url: '/cardsmith/app-assets/b6a5c8a03c_dec18e3a9_sliced-bread.svg'
   },
   {
     key: 'stiletto',
     label: 'Stiletto',
-    url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/41a1594b1f_c8f114a18_stiletto.svg'
+    url: '/cardsmith/app-assets/41a1594b1f_c8f114a18_stiletto.svg'
   },
   {
     key: 'shot',
     label: 'Shot',
-    url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/442f92448b_101162454_high-shot.svg'
+    url: '/cardsmith/app-assets/442f92448b_101162454_high-shot.svg'
   },
   {
     key: 'crown',
     label: 'Crown',
-    url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/952b0a04c2_3fcf16056_crown.svg'
+    url: '/cardsmith/app-assets/952b0a04c2_3fcf16056_crown.svg'
   },
   {
     key: 'helm',
     label: 'Helm',
-    url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/7f389caacf_28c3a2bc3_visored-helm.svg'
+    url: '/cardsmith/app-assets/7f389caacf_28c3a2bc3_visored-helm.svg'
   },
   {
     key: 'flag',
     label: 'Flag',
-    url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/6dfaf621cf_1e03ac797_flying-flag.svg'
+    url: '/cardsmith/app-assets/6dfaf621cf_1e03ac797_flying-flag.svg'
   }
 ];
 

@@ -56,7 +56,7 @@ export const CARD_TEMPLATES = {
       cardHeight: 709,
       artUrl: '',
       title: '',
-      bannerImageUrl: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/0e4d67779c_07b28f54f_GreenBanner.png',
+      bannerImageUrl: '/cardsmith/app-assets/0e4d67779c_07b28f54f_GreenBanner.png',
       costIcons: []
     })
   }

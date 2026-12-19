@@ -12,12 +12,12 @@ const POIRET = '"Poiret One", sans-serif';
 const DIN = "'Alte DIN 1451 Mittelschrift gepraegt', 'DIN 1451', sans-serif";
 const REF_H = 709;
 
-const GREEN_BANNER_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/0e4d67779c_07b28f54f_GreenBanner.png';
-const COIN_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/a51bc3998c_1e86e7293_Coin2.png';
-const WREATH_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/27629e376a_9a6f793ed_VPWreath2.png';
-const NEIGHBOR_ARROW_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/aaa380d969_bce818720_NeighborArrow.png';
-const DOTTED_ARROW_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/bf004cd53e_b90f6424b_Dottedline.png';
-const SLASH_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/500f7f06bd_279dcbe8e_Slash.png';
+const GREEN_BANNER_URL = '/cardsmith/app-assets/0e4d67779c_07b28f54f_GreenBanner.png';
+const COIN_URL = '/cardsmith/app-assets/a51bc3998c_1e86e7293_Coin2.png';
+const WREATH_URL = '/cardsmith/app-assets/27629e376a_9a6f793ed_VPWreath2.png';
+const NEIGHBOR_ARROW_URL = '/cardsmith/app-assets/aaa380d969_bce818720_NeighborArrow.png';
+const DOTTED_ARROW_URL = '/cardsmith/app-assets/bf004cd53e_b90f6424b_Dottedline.png';
+const SLASH_URL = '/cardsmith/app-assets/500f7f06bd_279dcbe8e_Slash.png';
 
 // Cost icon sizes (fraction of card width). The coin is a little larger.
 const COST_ICON_SIZE = 0.115;

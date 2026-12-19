@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Upload, ChevronDown } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
-const DEFAULT_BANNER = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/0e4d67779c_07b28f54f_GreenBanner.png';
+const DEFAULT_BANNER = '/cardsmith/app-assets/0e4d67779c_07b28f54f_GreenBanner.png';
 
 export default function CostBannerPicker({ value, onChange }) {
   const [banners, setBanners] = useState([]);

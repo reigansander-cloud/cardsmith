@@ -5,9 +5,9 @@ import { X, Pencil } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import IconValueDialog from './IconValueDialog';
 
-const COIN_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/a51bc3998c_1e86e7293_Coin2.png';
-const WREATH_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/27629e376a_9a6f793ed_VPWreath2.png';
-const NAVAL_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/860baa0332_f18e8fcc9_NavalStrength.png';
+const COIN_URL = '/cardsmith/app-assets/a51bc3998c_1e86e7293_Coin2.png';
+const WREATH_URL = '/cardsmith/app-assets/27629e376a_9a6f793ed_VPWreath2.png';
+const NAVAL_URL = '/cardsmith/app-assets/860baa0332_f18e8fcc9_NavalStrength.png';
 
 const DEFAULT_ABILITY_ICONS = [
   { id: 'ability_coin', name: 'Coin', url: COIN_URL, valueStyle: 'black' },

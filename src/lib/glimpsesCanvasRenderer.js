@@ -16,8 +16,8 @@ const GEORGIA = 'Georgia, "Times New Roman", serif';
 const CASLON = '"Adobe Caslon Pro", Georgia, "Times New Roman", serif';
 const INLINE_ICON_SCALE = 1.25;
 
-const FRAME_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/9f102a48d9_bfd3d83eb_Template.png';
-const BANNER_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/db9035f7f4_26132645d_Template2.png';
+const FRAME_URL = '/cardsmith/app-assets/9f102a48d9_bfd3d83eb_Template.png';
+const BANNER_URL = '/cardsmith/app-assets/db9035f7f4_26132645d_Template2.png';
 
 const TP_W = 614;
 const TP_H = 1024;
@@ -51,17 +51,17 @@ const ICON_BOX = { x: 78, y: 410, w: 90, h: 90 };
 // Default icons that should be rendered slightly smaller than the rest.
 // Icon 3 (eye) stays at full size; the other three defaults are shrunk.
 const SHRUNK_ICON_URLS = [
-  'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/bf77aa7260_193d28fa7_ICON4.png', // crown
-  'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/013d958c4c_cff2c146b_ICON2.png', // hourglass
-  'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/43a81f84a9_865386231_ICON1.png', // pillar
+  '/cardsmith/app-assets/bf77aa7260_193d28fa7_ICON4.png', // crown
+  '/cardsmith/app-assets/013d958c4c_cff2c146b_ICON2.png', // hourglass
+  '/cardsmith/app-assets/43a81f84a9_865386231_ICON1.png', // pillar
 ];
 
 // Default icon name → URL mapping (for inline footer icons and doc text shortcuts).
 const DEFAULT_ICON_MAP = {
-  crown: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/bf77aa7260_193d28fa7_ICON4.png',
-  eye: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/f86b9ae102_8b7c641d4_ICON3.png',
-  hourglass: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/013d958c4c_cff2c146b_ICON2.png',
-  pillar: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/43a81f84a9_865386231_ICON1.png',
+  crown: '/cardsmith/app-assets/bf77aa7260_193d28fa7_ICON4.png',
+  eye: '/cardsmith/app-assets/f86b9ae102_8b7c641d4_ICON3.png',
+  hourglass: '/cardsmith/app-assets/013d958c4c_cff2c146b_ICON2.png',
+  pillar: '/cardsmith/app-assets/43a81f84a9_865386231_ICON1.png',
 };
 
 function resolveIconRef(ref) {

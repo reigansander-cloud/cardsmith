@@ -20,10 +20,10 @@ export default function GlimpsesEditor({ data, onChange, onNameChange }) {
   const picker2Ref = useRef(null);
 
   const DEFAULT_ICONS = [
-    { id: 'default_crown', name: 'Crown', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/bf77aa7260_193d28fa7_ICON4.png' },
-    { id: 'default_eye', name: 'Eye', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/f86b9ae102_8b7c641d4_ICON3.png' },
-    { id: 'default_hourglass', name: 'Hourglass', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/013d958c4c_cff2c146b_ICON2.png' },
-    { id: 'default_pillar', name: 'Pillar', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/43a81f84a9_865386231_ICON1.png' },
+    { id: 'default_crown', name: 'Crown', url: '/cardsmith/app-assets/bf77aa7260_193d28fa7_ICON4.png' },
+    { id: 'default_eye', name: 'Eye', url: '/cardsmith/app-assets/f86b9ae102_8b7c641d4_ICON3.png' },
+    { id: 'default_hourglass', name: 'Hourglass', url: '/cardsmith/app-assets/013d958c4c_cff2c146b_ICON2.png' },
+    { id: 'default_pillar', name: 'Pillar', url: '/cardsmith/app-assets/43a81f84a9_865386231_ICON1.png' },
   ];
   const allIcons = [...DEFAULT_ICONS, ...icons];
   const artInputRef = useRef(null);

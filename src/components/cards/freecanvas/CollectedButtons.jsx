@@ -11,7 +11,7 @@ import { updateCollected, removeCollected, setCollectedItems } from '@/lib/freeC
 import { updateUploadedIcon } from '@/lib/uploadedIconsStore';
 import { setGhost, clearGhost } from '@/lib/freeCanvasGhostStore';
 
-const DICE_FOLDER_ICON = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/6cab52676d_fbf166904_perspective-dice-six-faces-three1.png';
+const DICE_FOLDER_ICON = '/cardsmith/app-assets/6cab52676d_fbf166904_perspective-dice-six-faces-three1.png';
 const isDiceFolder = (item) => item.type === 'folder' && item.elements?.some(el => el.type === 'shape' && 'pips' in el);
 
 const genId = () => `el_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;

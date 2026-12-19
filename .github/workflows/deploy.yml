@@ -1,9 +1,9 @@
 # Builds the site and publishes it on GitHub Pages on every push to main.
 # One-time setup (see MIGRATION.md):
 #   - Settings -> Pages -> Source: "GitHub Actions"
-#   - The Supabase URL and anon key are in src/config.js (optional override:
-#     repo Variables VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY; BASE_PATH,
-#     e.g. "/" if you use a custom domain)
+#   - The Google Sheet's web app link and key are in src/config.js
+#   - Optional repo Variable BASE_PATH, e.g. "/" if you use a custom domain.
+#     Built-in pictures in public/app-assets are linked as /cardsmith/app-assets/.
 name: Deploy to GitHub Pages
 
 on:
@@ -40,9 +40,6 @@ jobs:
             echo "BASE_PATH=/${{ github.event.repository.name }}/" >> "$GITHUB_ENV"
           fi
       - run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

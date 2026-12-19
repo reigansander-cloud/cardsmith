@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Layers, Plus, LayoutTemplate, Flag, BookOpen, Settings, Trash2, Swords } from 'lucide-react';
+import { ArrowLeft, Layers, Plus, LayoutTemplate, Flag, BookOpen, Settings, Trash2 } from 'lucide-react';
 import FolderIconsDialog from '@/components/folder/FolderIconsDialog';
 import EditingUsersBar from '@/components/folder/EditingUsersBar';
 import { useGlobalAssets, refreshGlobalAssets } from '@/hooks/useGlobalAssets';
@@ -99,18 +99,6 @@ export default function Clans() {
         <div className="flex flex-col items-center gap-8">
           <div className="w-full max-w-3xl flex flex-col gap-4">
           <div className="flex gap-4 w-full">
-            <button
-              className="group flex flex-col items-center gap-3 flex-1 px-6 py-4 rounded-lg border-2 border-primary/40 bg-primary/5 hover:border-primary hover:bg-primary/10 transition-all"
-              onClick={() => navigate('/play')}
-            >
-              <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                <Swords size={30} className="text-primary" />
-              </div>
-              <div className="text-center">
-                <div className="font-semibold text-foreground text-lg">Play Clans</div>
-                <div className="text-sm text-muted-foreground mt-0.5">Start a tabletop game</div>
-              </div>
-            </button>
             <button
               className="group flex flex-col items-center gap-3 flex-1 px-6 py-4 rounded-lg border-2 border-border bg-card hover:border-primary hover:bg-primary/5 transition-all"
               onClick={() => navigate('/decks')}

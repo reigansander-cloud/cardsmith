@@ -4,14 +4,14 @@ import { X, ChevronUp, ChevronDown, Pencil } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import IconValueDialog from './IconValueDialog';
 
-const COIN_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/a51bc3998c_1e86e7293_Coin2.png';
-const CLOTH_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/5c071fce34_ff8125e36_Cloth.png';
-const PAPYRUS_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/3e01259f19_a087dac51_Papyrus.png';
-const GLASS_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/05fa066373_1d4684fcf_Glass.png';
+const COIN_URL = '/cardsmith/app-assets/a51bc3998c_1e86e7293_Coin2.png';
+const CLOTH_URL = '/cardsmith/app-assets/5c071fce34_ff8125e36_Cloth.png';
+const PAPYRUS_URL = '/cardsmith/app-assets/3e01259f19_a087dac51_Papyrus.png';
+const GLASS_URL = '/cardsmith/app-assets/05fa066373_1d4684fcf_Glass.png';
 
 const DEFAULT_ICONS = [
-  { id: 'default_ore', name: 'Ore', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/90c5039ba0_578492634_ore.png' },
-  { id: 'default_wood', name: 'Wood', url: 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/17115f96f8_ef3525ccf_Wood.png' },
+  { id: 'default_ore', name: 'Ore', url: '/cardsmith/app-assets/90c5039ba0_578492634_ore.png' },
+  { id: 'default_wood', name: 'Wood', url: '/cardsmith/app-assets/17115f96f8_ef3525ccf_Wood.png' },
   { id: 'default_coin', name: 'Coin', url: COIN_URL, isCoin: true },
   { id: 'default_cloth', name: 'Cloth', url: CLOTH_URL, shape: 'octagon' },
   { id: 'default_papyrus', name: 'Papyrus', url: PAPYRUS_URL, shape: 'octagon' },

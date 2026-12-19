@@ -2,7 +2,7 @@ import { renderFolderEntryToCanvas } from './folderEntryCanvas';
 import { renderType } from './folderPreview';
 import { counterpartsOf } from './counterparts';
 
-const CARD_BACK_URL = 'https://bybyprzulswlemzhloqu.supabase.co/storage/v1/object/public/uploads/app-assets/516417bcba_ec1ad09b0_CardBack.png';
+const CARD_BACK_URL = '/cardsmith/app-assets/516417bcba_ec1ad09b0_CardBack.png';
 
 function sanitizeName(s) {
   return String(s).replace(/[\\/:*?"<>|]/g, '_').trim() || 'untitled';
