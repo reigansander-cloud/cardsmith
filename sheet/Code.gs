@@ -222,19 +222,33 @@ function apply_(ss, o, pages, log) {
 }
 
 // ------------------------------------------------------------------ pictures
+// Through the Drive web API rather than DriveApp: DriveApp demands access to
+// all of Drive, this only needs the files this script makes itself (drive.file).
+function drive_(method, path, payload, contentType) {
+  var res = UrlFetchApp.fetch('https://www.googleapis.com' + path, {
+    method: method, contentType: contentType || 'application/json', payload: payload, muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+  });
+  var code = res.getResponseCode(), text = res.getContentText();
+  if (code >= 300) throw new Error('Google Drive said ' + code + ': ' + text.slice(0, 300));
+  return JSON.parse(text || '{}');
+}
 function folder_() {
   var p = props_(), id = p.getProperty('FOLDER');
-  if (id) { try { return DriveApp.getFolderById(id); } catch (x) { } }
-  var f = DriveApp.createFolder('CardSmith uploads');
-  p.setProperty('FOLDER', f.getId());
-  return f;
+  if (id) return id;
+  var f = drive_('post', '/drive/v3/files', JSON.stringify({ name: 'CardSmith uploads', mimeType: 'application/vnd.google-apps.folder' }));
+  p.setProperty('FOLDER', f.id);
+  return f.id;
 }
 function upload_(u) {
-  var bytes = Utilities.base64Decode(u.base64);
-  var name = String(u.name || 'file').replace(/[^\w.\- ]+/g, '_').slice(-100);
-  var file = folder_().createFile(Utilities.newBlob(bytes, u.type || 'application/octet-stream', name));
-  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-  return { ok: true, id: file.getId(), file_url: 'https://lh3.googleusercontent.com/d/' + file.getId() };
+  var name = String(u.name || 'file').replace(/[^\w.\- ]+/g, '_').slice(-100), type = u.type || 'application/octet-stream';
+  var b = 'cardsmith' + Utilities.getUuid().replace(/-/g, '');
+  var meta = JSON.stringify({ name: name, parents: [folder_()] });
+  var body = Utilities.newBlob('--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + meta + '\r\n--' + b + '\r\nContent-Type: ' + type + '\r\n\r\n').getBytes()
+    .concat(Utilities.base64Decode(u.base64)).concat(Utilities.newBlob('\r\n--' + b + '--').getBytes());
+  var f = drive_('post', '/upload/drive/v3/files?uploadType=multipart&fields=id', body, 'multipart/related; boundary=' + b);
+  drive_('post', '/drive/v3/files/' + f.id + '/permissions', JSON.stringify({ role: 'reader', type: 'anyone' }));
+  return { ok: true, id: f.id, file_url: 'https://lh3.googleusercontent.com/d/' + f.id };
 }
 /** Run once from the editor to ask for Drive access before the website needs it. */
-function authorizeDrive() { Logger.log(folder_().getUrl()); }
+function authorizeDrive() { Logger.log('https://drive.google.com/drive/folders/' + folder_()); }
